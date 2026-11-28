@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: krozy-bot
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run deploy && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: CLIENT_ID
+        sync: false
+      - key: GUILD_ID
+        value: "1572970825127166063"
+      - key: RENDER
+        value: "true"
+      - key: STATE_DIR
+        value: /data
+      - key: ASSETS_DIR
+        value: /data/assets
+      - key: DOWNLOAD_DIR
+        value: /data/downloads
+      - key: DOWNLOAD_CHANNEL_ID
+        sync: false
+      - key: DOWNLOAD_FILES_ENABLED
+        value: "1"
+      - key: PORT
+        value: "10000"
