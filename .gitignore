@@ -1,0 +1,6 @@
+.env
+data/state.json
+node_modules/
+*.log
+downloads/*
+!downloads/manifest.json
